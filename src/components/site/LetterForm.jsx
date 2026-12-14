@@ -179,7 +179,7 @@ export const LetterForm = () => {
 
             <div className="letter-foot">
               <button type="submit" className="btn btn-red" disabled={state === "submitting"}>
-                {state === "submitting" ? "Sending…" : "Send it"} <span aria-hidden="true">→</span>
+                {state === "submitting" ? "Sending…" : "Send my request"} <span aria-hidden="true">→</span>
               </button>
               <p>
                 No credit card required. All fields are needed.{" "}
@@ -225,7 +225,7 @@ const Envelope = ({ operator, onReset, reduceMotion }) => {
           <text className="sent-stamp-text" x="236" y="158" textAnchor="middle">RECEIVED</text>
         </motion.g>
       </svg>
-      <h3 className="sent-title">In the mail.</h3>
+      <h3 className="sent-title">Request received.</h3>
       <p className="sent-body">
         We'll run {operator.trim() || "your operator"} through LettersIQ and write back with what we find.
       </p>

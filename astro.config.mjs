@@ -8,6 +8,17 @@ export default defineConfig({
   trailingSlash: 'never',
   integrations: [react(), [partytown()]],
   vite: {
-    assetsInclude: ['**/*.png']
+    assetsInclude: ['**/*.png'],
+    build: {
+      rollupOptions: {
+        output: {
+          // Keep the renderer cached independently of the rig and its shaders.
+          manualChunks(id) {
+            if (id.endsWith('/three/build/three.core.js')) return 'three-core';
+            if (id.endsWith('/three/build/three.module.js')) return 'three-renderer';
+          },
+        },
+      },
+    },
   }
 });

@@ -1,52 +1,56 @@
 ---
-import World from "./World.astro";
+import Arrow from "./Arrow.astro";
+import Ledger from "./Ledger.astro";
 import { createPen } from "../../lib/ink.js";
 
-const pen = createPen(1207, { wobble: 1.3 });
-const ring = pen.circle(120, 50, 112, 40, { turns: 1.16, start: -2.6, tilt: -0.04 });
+const pen = createPen(1207, { wobble: .78 });
+const circle = pen.circle(124, 58, 115, 49, { turns: 1.29, start: -2.76, tilt: -.065 });
+const arrow = pen.arrow(48, 12, 5, 58, { bend: .25,head:10 });
 ---
-<section class="hero" id="top">
-  <div class="shell hero-head">
-    <p class="kicker hero-rise">
-      <span class="kicker-dot" aria-hidden="true"></span>
-      Texas RRC intelligence for oil &amp; gas operators
-    </p>
-    <h1 class="hero-title" data-hero-title>
-      Read the Railroad Commission
-      <em>
-        <span class="ringed">before<svg class="ring" viewBox="0 0 240 100" preserveAspectRatio="none" aria-hidden="true" data-draw-now><path class="ink-r" d={ring} /></svg></span>
-        it writes to you.
-      </em>
-    </h1>
-    <div class="hero-foot">
-      <p class="hero-lede hero-rise">
-        LettersIQ reads eight Texas Railroad Commission systems every night,
-        traces each change to the leases it can shut in, and puts one ranked
-        page in front of your team by 7:00&nbsp;AM.
-      </p>
-      <div class="hero-actions hero-rise">
-        <a class="btn btn-red" href="#contact">Check my operator <span aria-hidden="true">→</span></a>
-        <a class="btn btn-line" href="#briefing">Read a sample briefing</a>
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="field-scene">
+    <div class="landscape" aria-hidden="true">
+      <canvas class="prairie"></canvas>
+      <canvas class="rig"></canvas>
+      <canvas class="scrub"></canvas>
+      <div class="field-note">
+        <svg class="chalk" viewBox="0 0 55 68"><path d={arrow} /></svg>
+        <span>Reeves Co., TX</span>
+      </div>
+    </div>
+    <div class="shell hero-copy">
+      <p class="eyebrow"><span class="beacon"></span><span>Texas RRC intelligence<span class="long-label"> for oil &amp; gas operators</span></span></p>
+      <h1 id="hero-title">
+        <span>Read the Railroad</span>
+        <span>Commission <em class="ringed">before<svg class="chalk" viewBox="0 0 250 116" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d={circle} /></svg></em></span>
+        <span><em>it writes to you.</em></span>
+      </h1>
+      <p class="hero-lede">LettersIQ reads eight Texas Railroad Commission systems, traces each change to the leases it can shut in, and puts one ranked briefing in your inbox by 7:00&nbsp;AM.</p>
+      <div class="hero-actions">
+        <a class="btn btn-orange" href="#contact">Check my operator <Arrow /></a>
+        <a class="sample-link" href="#briefing"><span><span class="long-label">Read a </span>sample briefing</span> <Arrow angle={45} />
+          <svg class="chalk" viewBox="0 0 202 12" preserveAspectRatio="none" aria-hidden="true"><path d={pen.scribble(2,198,4,{passes:2})}/></svg>
+        </a>
       </div>
     </div>
   </div>
-
-  <figure class="hero-plate">
-    <div class="plate-frame">
-      <span class="plate-tag plate-tag--l" aria-hidden="true">FIG. 01</span>
-      <span class="plate-tag plate-tag--r" aria-hidden="true">[ REEVES CO., TX · ELEVATION ]</span>
-      <div class="hero-world" data-draw-sweep>
-        <World
-          variant="hero"
-          seed={7}
-          viewBox="100 478 1860 390"
-          label="Hand-drawn elevation of three pumpjacks feeding one shared tank battery through buried flowlines."
-        />
+  <Ledger>
+    <div class="field-tools" hidden>
+      <div class="sky-picker" role="group" aria-label="Field lighting">
+        <button type="button" data-sky="dawn" aria-label="Sunrise" aria-pressed="true" title="Sunrise">
+          <svg viewBox="0 0 24 24"><path d="M2 17h20M5 21h14M7 17a5 5 0 0 1 10 0M2 11l2 1m18-1-2 1M12 2v6m-3-3 3-3 3 3M5 6l1.5 2M19 6l-1.5 2"/></svg>
+        </button>
+        <button type="button" data-sky="day" aria-label="Daylight" aria-pressed="false" title="Daylight">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
+        </button>
+        <button type="button" data-sky="night" aria-label="Night" aria-pressed="false" title="Night">
+          <svg viewBox="0 0 24 24"><path d="M21 14A9.4 9.4 0 0 1 10 3a9.4 9.4 0 1 0 11 11Z"/><path d="M18 2v6m-3-3h6"/></svg>
+        </button>
       </div>
+      <button type="button" class="pause" aria-label="Pause motion" title="Pause motion">
+        <svg viewBox="0 0 24 24"><path d="M8 6v12m8-12v12" stroke-width="3"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M7 4v16l12-8Z" fill="currentColor"/></svg>
+      </button>
     </div>
-    <figcaption class="shell plate-caption">
-      <span>Fig. 01</span>
-      Three wells, one shared tank battery. Two of the leases are yours. Keep scrolling to see what happens to them overnight.
-    </figcaption>
-  </figure>
+  </Ledger>
 </section>

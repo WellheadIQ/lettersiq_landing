@@ -1,3 +1,15 @@
+// Dimensions in metres. The solver uses drawing coordinates, with Y down.
+export const fieldLinkage = {
+  P: [0, -5.65],
+  C: [2.92, -2.08],
+  b: 3.05,
+  eOff: 0.27,
+  r: 0.93,
+  L: 3.13,
+  restY: -3.02,
+  R: 4.65,
+};
+
 /**
  * Conventional beam-pump linkage. Given the crank angle, find the walking-beam
  * angle that keeps the pitman arm at its fixed length. The horsehead is an arc

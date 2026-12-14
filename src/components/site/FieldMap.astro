@@ -1,0 +1,81 @@
+---
+const wells = [
+  { x:355, y:146, name:'Neighbor', id:'08-10977', labelX:435,labelY:73 },
+  { x:151, y:272, name:'Your lease', id:'08-11234', labelX:52,labelY:154 },
+  { x:540, y:334, name:'Your lease', id:'08-11235', labelX:568,labelY:207 },
+];
+const lines = Array.from({length: 23}, (_, i) => i * 26 - 286);
+---
+<svg class="field-map" viewBox="0 0 700 510" role="img" aria-label="A neighboring lease and two of your leases connect to the same tank battery under a P-17 permit.">
+  <defs>
+    <radialGradient id="map-glow">
+      <stop offset="0" stop-color="#272d28"/><stop offset="1" stop-color="#191c19"/>
+    </radialGradient>
+    <linearGradient id="tank-metal">
+      <stop stop-color="#252b2f"/><stop offset=".6" stop-color="#4e5557"/><stop offset="1" stop-color="#2f3436"/>
+    </linearGradient>
+    <pattern id="survey-grid" width="64" height="36" patternUnits="userSpaceOnUse">
+      <path d="M0 0L64 36M0 36L64 0" fill="none" stroke="#dededf" stroke-opacity=".095" />
+      <circle cx="32" cy="18" r="1" fill="#eee" opacity=".27"/>
+    </pattern>
+    <radialGradient id="map-fade"><stop offset=".56" stop-color="white"/><stop offset="1"/></radialGradient>
+    <mask id="map-mask"><ellipse cx="350" cy="262" rx="390" ry="253" fill="url(#map-fade)"/></mask>
+    <g id="pump-unit" stroke-linejoin="round">
+      <path d="M-33 3L-12 -9L40 -1L23 11Z" fill="#181b1c" stroke="#8f9797"/>
+      <path d="M-14 1L-2 -46L12 -2M-5 -43L-20 -1M-15 -13L7 -14M-15 -12L5 -30M-9 -30L8 -12" stroke-width="2" fill="none"/>
+      <path d="M11 -3v-13h16v7h5v8Zm6 -12 4 -21m-46 28v-43m-3 50v-8h6v8" fill="#17191a"/>
+      <path d="M-25 -57L26 -39L25 -34L-26 -51ZM-30 -38Q-32 -52 -25 -64L-20 -57L-22 -47Z" fill="#292d2f" stroke-width="1.6"/>
+      <circle cx="19" cy="-17" r="5" fill="#272b2b"/>
+    </g>
+    <g id="storage-tank" stroke="#adb4b4">
+      <path d="M-19 -44v43c0 12 38 12 38 0v-43" fill="url(#tank-metal)"/>
+      <ellipse cy="-44" rx="19" ry="8" fill="#363b3d"/>
+      <path d="M-19 -33c0 12 38 12 38 0M-19 -9c0 12 38 12 38 0M-6 -51v-5h7v4" fill="none"/>
+    </g>
+  </defs>
+  <g mask="url(#map-mask)">
+    <path fill="url(#map-glow)" d="M0 0h700v510H0z"/>
+    {lines.map((x,i)=><path d={`M${x-90} 20Q ${x+500} 70 ${x+237} 185 T ${x+280} 301 T${x+360} 535`} fill="none" stroke="#fff" stroke-opacity=".045"/>)}
+    <path fill="url(#survey-grid)" d="M0 0h700v510H0z"/>
+  </g>
+  <g fill="none" stroke="#979997" stroke-dasharray="4 6" stroke-opacity=".48">
+    <path d="M32 270 355 87 673 267 352 451ZM66 210l392 221M646 160 204 412"/>
+  </g>
+  <g class="routes" fill="none">
+    <path class="supply" d="M355 146L441 195 309 269 366 302"/>
+    <path class="supply" d="M151 272L282 346 366 302M540 334L483 365 366 302"/>
+    <path class="flow" pathLength="1" d="M355 146L441 195 309 269 366 302"/>
+    <path class="flow downstream" pathLength="1" d="M366 302L282 346 151 272M366 302L483 365 540 334"/>
+  </g>
+  {wells.map(({x,y,name,id,labelX,labelY}, i)=>(
+    <g class={`well ${i===0?'neighbor':''}`}>
+      <g transform={`translate(${x} ${y})`}>
+        <path d="M-78 0L0 -44 78 0 0 44ZM-78 0v10l78 44 78-44V0M0 44v10" stroke="currentColor" fill="#242a2b" fill-opacity=".52"/>
+        <ellipse rx="49" ry="25" stroke="currentColor" opacity=".35" fill="#191c19"/>
+        <use href="#pump-unit" stroke="currentColor" filter="url(#rule)"/>
+        <path d="M-78 3L0 47 78 3" stroke="currentColor" stroke-opacity=".45" stroke-width="3" fill="none"/>
+      </g>
+      <path stroke="currentColor" d={`M${x} ${y-66}l${i===1?-22:18} ${labelY-y+66}H${labelX-8}`} fill="none" stroke-opacity=".72"/>
+      <g transform={`translate(${labelX} ${labelY})`}>
+        <text fill="currentColor" y="-9">{name}</text>
+        <text fill="#f6f3ed" y="13">{id}</text>
+      </g>
+    </g>
+  ))}
+  <g transform="translate(366 302)">
+    <path d="M-68 2L0 -36 68 2 0 40Z" stroke="#afb5b5" fill="#222829"/>
+    <use href="#storage-tank" x="-20" y="-7"/><use href="#storage-tank" x="20" y="-7"/>
+    <use href="#storage-tank" y="13"/>
+    <text fill="#dadbd4" y="82" text-anchor="middle">P-17</text>
+  </g>
+  <g class="notice" transform="translate(350 226)">
+    <rect x="-155" y="-21" width="310" height="42" fill="var(--orange)" rx="2"/>
+    <path d="M-120 -8h23V8h-23zM-120 -8l11.5 9L-97 -8" fill="none" stroke="#14171a" stroke-width="2"/>
+    <text x="-82" y="5" fill="#14171a">Briefing delivered</text>
+  </g>
+  <g class="cleared" transform="translate(350 222) rotate(-4)">
+    <rect x="-132" y="-24" width="264" height="48" class="green" fill="var(--ground)" stroke="currentColor" stroke-width="2" filter="url(#powder)"/>
+    <path class="chalk green" d="M-112 0l8 8 19-21" stroke-width="3"/>
+    <text x="-68" y="7" fill="var(--green)">Cure filed</text>
+  </g>
+</svg>

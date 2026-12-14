@@ -1,5 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import Brand from "../components/site/Brand.astro";
 import Footer from "../components/site/Footer.astro";
 import { site } from "../data/site.js";
 
@@ -65,10 +66,8 @@ const sections = [
 >
   <header class="nav is-scrolled legal-nav">
     <div class="shell nav-inner">
-      <a href="/" class="brand" aria-label="LettersIQ home">
-        <span class="brand-word">Letters</span><span class="brand-iq">IQ</span>
-      </a>
-      <a href="/" class="legal-back">&larr; Back to the story</a>
+      <Brand />
+      <a href="/" class="legal-back">&larr; Back home</a>
     </div>
   </header>
 

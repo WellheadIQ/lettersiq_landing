@@ -1,0 +1,67 @@
+---
+import {createPen} from "../../lib/ink.js";
+const { items }=Astro.props;
+const pen=createPen(171,{wobble:.78});
+const week=[2,0,1,4,3,0,items.length];
+const graph=week.map((v,i)=>[13+i*50,99-v*13]);
+const labels=["Critical","High","Medium","Low","Resolved"];
+const colors=["#ff805f","#ffbf59","#7db5ed","#beacee","#89d493"];
+const mix=labels.map((name,i)=>{
+  const count=items.filter(item=>item.label===name).length;
+  return {name,color:colors[i],count};
+});
+let offset=8;
+const blocks=mix.map(({count,color})=>{
+  const left=offset, width=308*count/items.length;
+  offset+=width;
+  return {color, hatched:pen.hatch([[left,12],[offset,12],[offset,46],[left,46]],{gap:2.35}),box:pen.rect(left,12,width,34)};
+});
+const days=[60,30,14,7,0];
+const reminderX=(days)=>17+(60-days)*4.85;
+---
+<div class="brief-charts">
+  <figure>
+    <figcaption>Changes this week</figcaption>
+    <svg viewBox="0 0 328 134" role="img" aria-label={`September 16 through 22. Daily changes in the sample portfolio were ${week.join(', ')}.`}>
+      <g class="chalk">
+        {[21,47,73,99].map(y=><path d={pen.line(10,y,317,y)} stroke="var(--rule)" stroke-width=".7"/>)}
+        <path class="sky" stroke-opacity=".74" stroke-width="1.3" d={pen.hatch([...graph,[313,99],[13,99]],{gap:3.6})} />
+        <path d={pen.poly(graph)} stroke-width="2.2" />
+        {graph.map(([x,y],i)=><path d={pen.circle(x,y,4.3)} fill="var(--ground)" stroke={i===6?"var(--orange)":"var(--green)"} stroke-width="2.4"/>)}
+        <path d={pen.arrow(252,19,302,20,{head:7,bend:-.12})}/>
+      </g>
+      <text x="196" y="21" fill="var(--orange)">today</text>
+      {week.map((_,i)=><text x={13+i*50} y="123" text-anchor="middle">{16+i}</text>)}
+    </svg>
+  </figure>
+  <figure>
+    <figcaption>Priority mix</figcaption>
+    <svg viewBox="0 0 328 134" role="img" aria-label={mix.map(row=>row.count+' '+row.name).join(', ')}>
+      <g class="chalk">
+        {blocks.map(({color,hatched,box})=><g><path d={hatched} stroke={color} stroke-width="2.1"/><path d={box} /></g>)}
+      </g>
+      {mix.map(({color,count,name},i)=>(
+        <g transform={`translate(${10+i%3*107} ${80+Math.floor(i/3)*32})`}>
+          <path class="chalk" style={`color:${color}`} d={pen.rect(0,-11,10,10)+pen.hatch([[0,-11],[10,-11],[10,0],[0,0]],{gap:2})}/>
+          <text x="17" y="0">{count} {name}</text>
+        </g>
+      ))}
+    </svg>
+  </figure>
+  <figure>
+    <figcaption>P-5 renewal countdown</figcaption>
+    <svg viewBox="0 0 328 134" role="img" aria-label="14 days to the sample P-5 renewal on October 6. Reminders at 60, 30, 14 and 7 days.">
+      <g class="chalk">
+        <path d={pen.line(14,91,309,91)}/>
+        <path d={pen.arc(157,91,140,59,-Math.PI,-.89)} stroke="var(--orange)" stroke-width="3"/>
+        <path d={pen.arc(157,91,140,59,-.89,0)} stroke="var(--orange)" stroke-dasharray="3 5"/>
+        <path class="orange" d={pen.line(reminderX(14),47,reminderX(14),93)} stroke-dasharray="3 4"/>
+        <path d={pen.circle(reminderX(14),46,5)} stroke="var(--orange)" fill="var(--orange)"/>
+        {days.map(n=><path d={pen.line(reminderX(n),88,reminderX(n),97)}/>)}
+        <path class="orange" d={pen.circle(reminderX(14),113,16,14,{turns:1.23})}/>
+      </g>
+      <text x="147" y="75" text-anchor="middle" fill="var(--orange)" font-size="22">14 days left</text>
+      {days.map(n=><text x={reminderX(n)} y="118" text-anchor="middle">{n}</text>)}
+    </svg>
+  </figure>
+</div>

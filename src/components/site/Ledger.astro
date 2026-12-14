@@ -1,0 +1,60 @@
+---
+import { createPen } from "../../lib/ink.js";
+const pen = createPen(178);
+const ridge=[[0,51],[12,47],[23,38],[31,36],[39,31],[49,40],[60,43],[70,37],[80,37],[91,43],[102,50],[124,54]];
+const mountain=[[0,54],[21,40],[30,41],[41,48],[57,43],[69,49],[82,41],[94,37],[107,45],[124,53]];
+const beams = Array.from({length:11}, (_,i)=>{
+  const a = Math.PI * (.05+i*.09);
+  const r = 29+pen.r(6);
+  return pen.line(60+Math.cos(a)*20,42-Math.sin(a)*20,60+Math.cos(a)*r,42-Math.sin(a)*r,.8);
+}).join("");
+const checks=Array.from({length:8},(_,i)=>({
+  box:pen.rect(3+i*20,8,14,15),
+  tick:pen.poly([[5+i*20,14],[10+i*20,20],[17+i*20,6]])
+}));
+---
+<div class="shell ledger">
+  <a class="ledger-item" href="#systems">
+    <span class="ledger-title">RRC systems</span>
+    <div class="reading">
+      <strong class="sky">8</strong>
+      <svg class="chalk checks" viewBox="0 0 162 30" aria-hidden="true">
+        {checks.map(({box,tick},i)=><g>
+          <path d={box} /><path class="green" style={`--i:${i}`} pathLength="1" d={tick} />
+        </g>)}
+      </svg>
+    </div>
+  </a>
+  <a class="ledger-item" href="#briefing">
+    <span class="ledger-title">Morning briefing</span>
+    <div class="reading">
+      <strong class="sunlight">7:00 <small>AM CT</small></strong>
+      <svg class="chalk sun-chart" viewBox="0 0 124 63" aria-hidden="true">
+        <path class="sunlight" d={beams} />
+        <path class="sunlight" d={pen.arc(60,42,15,15,-Math.PI,0)} fill="currentColor"/>
+        <path class="orange" d={pen.arc(60,42,16.4,16,-Math.PI,0)} />
+        <path d={pen.path(ridge)} fill="var(--ground)" stroke="#9981b3" />
+        <path stroke="#9981b3" d={pen.hatch([...ridge,[0,54]],{gap:2.4})} />
+        <path d={pen.path(mountain)} fill="var(--ground)" stroke="#8cb6eb"/>
+        <path stroke="#75addf" d={pen.hatch([...mountain,[0,55]],{gap:2.6,angle:.76})}/>
+        <path d={pen.line(0,54,124,54)}/>
+      </svg>
+    </div>
+  </a>
+  <div class="ledger-item clock-cell">
+    <span class="ledger-title">Next briefing in</span>
+    <div class="reading">
+      <strong class="green" data-next-briefing aria-live="off">07:00 CT</strong>
+      <svg class="chalk clock" viewBox="-27 -27 54 54" aria-hidden="true">
+        <path d={pen.circle(0,0,23,23,{turns:1.1})} />
+        {Array.from({length:12},(_,i)=><path d="M0 -20v3" transform={`rotate(${i*30})`}/>)}
+        <path class="green" data-minute d={pen.line(0,1,0,-16)}/><path data-hour d={pen.line(0,1,0,-11)}/>
+        <circle r="2" fill="currentColor"/>
+      </svg>
+    </div>
+  </div>
+  <div class="ledger-item field-settings">
+    <span class="ledger-title">Field view</span>
+    <slot/>
+  </div>
+</div>
